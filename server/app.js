@@ -1,0 +1,22 @@
+const express = require("express");
+const cors = require("cors");
+const productRoutes = require("./routes/productRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
+const { notFound, errorHandler } = require("./middleware/errorMiddleware");
+
+const app = express();
+
+app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(express.json());
+
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok", message: "kart-ease API running" });
+});
+
+app.use("/api/products", productRoutes);
+app.use("/api/categories", categoryRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
