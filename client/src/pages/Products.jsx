@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getProducts, getCategories } from "../services/productService";
 import ProductCard from "../components/ProductCard";
 import useDebounce from "../hooks/useDebounce";
+import useCart from "../hooks/useCart";
 
 const initialFilters = {
   search: "",
@@ -19,6 +20,20 @@ export default function Products() {
   const [data, setData] = useState({ products: [], total: 0, pages: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const { addToCart } = useCart();
+  const [notice, setNotice] = useState("");
+
+  const handleAddToCart = (product) => {
+    const result = addToCart(product, 1);
+    setNotice(result.message);
+  };
+
+  useEffect(() => {
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(""), 2500);
+    return () => clearTimeout(t);
+  }, [notice]);
 
   const debounced = useDebounce(filters, 400);
 
@@ -65,9 +80,11 @@ export default function Products() {
     setPage(1);
   };
 
-  return (
+    return (
     <div className="container">
       <h1>Products</h1>
+
+      {notice && <p className="notice">{notice}</p>}
 
       <section className="filters">
         <input
@@ -132,7 +149,7 @@ export default function Products() {
           <p className="muted">{data.total} products found</p>
           <div className="grid">
             {data.products.map((p) => (
-              <ProductCard key={p._id} product={p} />
+              <ProductCard key={p._id} product={p} onAddToCart={handleAddToCart} />
             ))}
           </div>
 
