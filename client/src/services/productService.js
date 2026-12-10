@@ -5,3 +5,9 @@ export const getProducts = (params, signal) =>
 
 export const getCategories = () =>
   api.get("/categories").then((res) => res.data.categories);
+
+export const getProductById = (id, signal) =>
+  api.get(`/products/${id}`, { signal }).then((res) => {
+    if (!res.data?.product) throw new Error("Invalid response from server.");
+    return res.data.product;
+  });
