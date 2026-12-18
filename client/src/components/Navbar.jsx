@@ -1,8 +1,10 @@
 import { Link, NavLink } from "react-router-dom";
 import useCart from "../hooks/useCart";
+import useAuth from "../hooks/useAuth";
 
 export default function Navbar() {
   const { totals } = useCart();
+  const { user, logout } = useAuth();
 
   return (
     <header className="navbar">
@@ -15,7 +17,18 @@ export default function Navbar() {
             Cart
             {totals.itemCount > 0 && <span className="cart-badge">{totals.itemCount}</span>}
           </NavLink>
-          <NavLink to="/login">Login</NavLink>
+
+          {user ? (
+            <>
+              <NavLink to="/profile">Hi, {user.name.split(" ")[0]}</NavLink>
+              <button className="nav-btn" onClick={logout}>Logout</button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login">Login</NavLink>
+              <NavLink to="/register">Register</NavLink>
+            </>
+          )}
         </nav>
       </div>
     </header>

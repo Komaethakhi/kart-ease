@@ -106,3 +106,17 @@ body { font-size: 1rem; line-height: 1.5; }
   .cart-img { width: 80px; height: 80px; }
   .cart-side { grid-column: 1 / -1; flex-direction: row; align-items: center; }
 }
+/* Auth */
+.nav-btn { background: none; border: none; font: inherit; cursor: pointer; color: #dc2626; padding: 0; }
+.auth-wrap { display: flex; justify-content: center; padding-top: 24px; }
+.auth-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; }
+.auth-card h1 { margin: 0 0 4px; }
+.profile-card { margin-top: 12px; }
+.profile-card p { margin: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+.field input { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; font-weight: 400; }
+.field input:focus { outline: 2px solid #c7d2fe; border-color: #4f46e5; }
+.field-error { color: #dc2626; font-size: 0.85rem; font-weight: 400; }
+.form-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 8px; margin: 0; }
+.auth-switch { text-align: center; font-size: 0.95rem; }
+.auth-switch a { color: #4f46e5; font-weight: 600; }
