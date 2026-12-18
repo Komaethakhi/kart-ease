@@ -20,6 +20,7 @@ export default function Navbar() {
 
           {user ? (
             <>
+              <NavLink to="/orders">My Orders</NavLink>
               <NavLink to="/profile">Hi, {user.name.split(" ")[0]}</NavLink>
               <button className="nav-btn" onClick={logout}>Logout</button>
             </>
