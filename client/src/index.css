@@ -188,3 +188,22 @@ body { font-size: 1rem; line-height: 1.5; }
   .admin-side h2 { margin: 0 12px 0 4px; }
   .admin-main { padding: 0 14px 40px; }
 }
+/* Admin products */
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.table-wide { min-width: 980px; }
+.thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; background: #e2e8f0; display: block; }
+.stock-edit { display: flex; align-items: center; gap: 6px; }
+.stock-edit input { width: 80px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+.row-actions { display: flex; align-items: center; gap: 8px; }
+.btn-sm { padding: 6px 10px; font-size: 0.85rem; }
+.link-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.faded { opacity: 0.6; }
+
+.auth-card.product-form { max-width: 760px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field select, .field textarea { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; font-weight: 400; font-family: inherit; background: #fff; }
+.field select:focus, .field textarea:focus { outline: 2px solid #c7d2fe; border-color: #4f46e5; }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
