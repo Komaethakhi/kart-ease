@@ -207,3 +207,11 @@ body { font-size: 1rem; line-height: 1.5; }
 @media (max-width: 640px) {
   .form-grid { grid-template-columns: 1fr; }
 }
+/* Admin orders and categories */
+.btn-danger { background: #dc2626; border-color: #dc2626; }
+.order-box.status-box { margin: 16px 0; }
+.status-box h2 { margin-bottom: 12px; }
+.status-box .notice, .status-box .form-error { margin-bottom: 12px; }
+.status-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.auth-card.cat-form { max-width: 640px; margin-bottom: 24px; }
+.cat-form h2 { margin: 0; font-size: 1.15rem; }
