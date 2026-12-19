@@ -1,15 +1,15 @@
 const express = require("express");
-const Category = require("../models/Category");
+const {
+  getCategories, createCategory, updateCategory, deleteCategory,
+} = require("../controllers/categoryController");
+const { protect, authorize } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-router.get("/", async (req, res, next) => {
-  try {
-    const categories = await Category.find({ isActive: true }).sort({ name: 1 });
-    res.json({ success: true, categories });
-  } catch (err) {
-    next(err);
-  }
-});
+router.get("/", getCategories);
+
+router.post("/", protect, authorize("admin"), createCategory);
+router.patch("/:id", protect, authorize("admin"), updateCategory);
+router.delete("/:id", protect, authorize("admin"), deleteCategory);
 
 module.exports = router;
