@@ -8,3 +8,6 @@ export const getMyOrders = (signal) =>
 
 export const getOrderById = (id, signal) =>
   api.get(`/orders/${id}`, { signal }).then((res) => res.data.order);
+
+export const cancelOrder = (id) =>
+  api.patch(`/orders/${id}/cancel`).then((res) => res.data.order);

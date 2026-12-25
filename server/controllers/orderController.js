@@ -219,6 +219,8 @@ exports.updateOrderStatus = async (req, res, next) => {
 
     const update = { orderStatus: status };
     if (status === "delivered" && order.paymentMethod === "cod") update.paymentStatus = "paid";
+    
+    if (status === "cancelled" && order.paymentStatus === "paid") update.paymentStatus = "refunded";
 
     // Status innum pazhaya maariye irundha mattum update aagum
     const updated = await Order.findOneAndUpdate(
@@ -236,6 +238,45 @@ exports.updateOrderStatus = async (req, res, next) => {
         )
       );
     }
+
+    res.json({ success: true, order: updated });
+  } catch (err) {
+    next(err);
+  }
+};
+// PATCH /api/orders/:id/cancel (customer, own order, pending or confirmed mattum)
+const CUSTOMER_CANCELLABLE = ["pending", "confirmed"];
+
+exports.cancelMyOrder = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) throw httpError(400, "Invalid order ID");
+
+    // user filter irukkaradhaala vera yaaroda order-ah cancel panna mudiyaadhu
+    const order = await Order.findOne({ _id: id, user: req.user._id });
+    if (!order) throw httpError(404, "Order not found");
+
+    if (!CUSTOMER_CANCELLABLE.includes(order.orderStatus)) {
+      throw httpError(400, `This order is ${order.orderStatus} and can no longer be cancelled`);
+    }
+
+    const update = { orderStatus: "cancelled" };
+    if (order.paymentStatus === "paid") update.paymentStatus = "refunded";
+
+    // Status innum pazhaya maariye irundha mattum update aagum
+    const updated = await Order.findOneAndUpdate(
+      { _id: id, user: req.user._id, orderStatus: order.orderStatus },
+      update,
+      { new: true }
+    );
+    if (!updated) throw httpError(409, "Order was just updated. Refresh and try again");
+
+    // Stock thirumba add pannu
+    await Promise.all(
+      updated.items.map((i) =>
+        Product.updateOne({ _id: i.product }, { $inc: { stock: i.quantity } })
+      )
+    );
 
     res.json({ success: true, order: updated });
   } catch (err) {

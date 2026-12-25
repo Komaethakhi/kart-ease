@@ -215,3 +215,9 @@ body { font-size: 1rem; line-height: 1.5; }
 .status-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .auth-card.cat-form { max-width: 640px; margin-bottom: 24px; }
 .cat-form h2 { margin: 0; font-size: 1.15rem; }
+/* Profile and order cancel */
+.auth-card.profile-form { max-width: 640px; margin-top: 12px; }
+.profile-form h2 { margin: 8px 0 0; font-size: 1.15rem; }
+.profile-form p { margin: 0; }
+.field input:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
+.cancel-box { margin: 16px 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }

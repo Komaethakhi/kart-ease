@@ -3,18 +3,30 @@ const generateToken = require("../utils/generateToken");
 
 const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 const PHONE_REGEX = /^[0-9+\-\s]{10,15}$/;
+const POSTAL_REGEX = /^\d{6}$/;
+
+const publicUser = (user) => {
+  const a = user.address || {};
+  return {
+    id: user._id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    phone: user.phone,
+    address: {
+      street: a.street || "",
+      city: a.city || "",
+      state: a.state || "",
+      postalCode: a.postalCode || "",
+    },
+  };
+};
 
 const sendAuth = (res, status, user) =>
   res.status(status).json({
     success: true,
     token: generateToken(user._id),
-    user: {
-      id: user._id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      phone: user.phone,
-    },
+    user: publicUser(user),
   });
 
 // POST /api/auth/register
@@ -74,5 +86,44 @@ exports.login = async (req, res, next) => {
 
 // GET /api/auth/me
 exports.getMe = (req, res) => {
-  res.json({ success: true, user: req.user });
+  res.json({ success: true, user: publicUser(req.user) });
+};
+
+// PATCH /api/auth/profile
+exports.updateProfile = async (req, res, next) => {
+  try {
+    const { name, phone, address } = req.body || {};
+    const errors = [];
+
+    if (typeof name !== "string" || !name.trim()) errors.push("Name is required");
+    if (typeof phone !== "string" || !PHONE_REGEX.test(phone.trim())) {
+      errors.push("Valid phone number is required");
+    }
+
+    const a = address && typeof address === "object" ? address : {};
+    const clean = {};
+    for (const key of ["street", "city", "state", "postalCode"]) {
+      const v = a[key];
+      if (v === undefined || v === null || v === "") clean[key] = "";
+      else if (typeof v !== "string") errors.push(`Invalid ${key}`);
+      else clean[key] = v.trim();
+    }
+    if (clean.postalCode && !POSTAL_REGEX.test(clean.postalCode)) {
+      errors.push("Postal code must be 6 digits");
+    }
+
+    if (errors.length) {
+      return res.status(400).json({ success: false, message: errors.join(", ") });
+    }
+
+    // email, role, password idhula maaraadhu. Body-la anuppinaalum ignore aagum
+    req.user.name = name.trim();
+    req.user.phone = phone.trim();
+    req.user.address = clean;
+    await req.user.save();
+
+    res.json({ success: true, user: publicUser(req.user) });
+  } catch (err) {
+    next(err);
+  }
 };

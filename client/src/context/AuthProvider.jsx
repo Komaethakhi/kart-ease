@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AuthContext } from "./authContext";
 import { TOKEN_KEY } from "../services/api";
-import { fetchMe, loginUser, registerUser } from "../services/authService";
+import { fetchMe, loginUser, registerUser, updateProfile } from "../services/authService";
 
 const readToken = () => {
   try {
@@ -72,7 +72,21 @@ export default function AuthProvider({ children }) {
     setUser(null);
   };
 
-  const value = { user, loading, isAdmin: user?.role === "admin", login, register, logout };
+  const saveProfile = async (details) => {
+    const updated = await updateProfile(details);
+    setUser(updated);
+    return updated;
+  };
+
+  const value = {
+    user,
+    loading,
+    isAdmin: user?.role === "admin",
+    login,
+    register,
+    logout,
+    saveProfile,
+  };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

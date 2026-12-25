@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import useCart from "../hooks/useCart";
@@ -21,15 +21,15 @@ export default function Checkout() {
   const { user } = useAuth();
   const { cartItems, totals, clearCart } = useCart();
   const navigate = useNavigate();
-  const placedRef = useRef(false);
+  const [placed, setPlaced] = useState(false);
 
   const [form, setForm] = useState({
     fullName: user?.name || "",
     phone: user?.phone || "",
-    address: "",
-    city: "",
-    state: "",
-    postalCode: "",
+    address: user?.address?.street || "",
+    city: user?.address?.city || "",
+    state: user?.address?.state || "",
+    postalCode: user?.address?.postalCode || "",
   });
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [errors, setErrors] = useState({});
@@ -37,7 +37,7 @@ export default function Checkout() {
   const [submitting, setSubmitting] = useState(false);
 
   // Order place aagi cart clear aanadhum oru nodi flash aagaama
-  if (placedRef.current) return null;
+    if (placed) return null;
 
   if (cartItems.length === 0) {
     return (
@@ -87,7 +87,7 @@ export default function Checkout() {
         paymentMethod,
       });
 
-      placedRef.current = true;
+      setPlaced(true);
       clearCart();
       navigate(`/order-confirmation/${order._id}`, { replace: true });
     } catch (err) {
