@@ -1,5 +1,6 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLayout from "./layouts/AdminLayout";
 import Home from "./pages/Home";
@@ -21,6 +22,9 @@ import AdminOrderDetails from "./pages/admin/AdminOrderDetails";
 import AdminCategories from "./pages/admin/AdminCategories";
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isAdminArea = pathname.startsWith("/admin");
+
   return (
     <>
       <Navbar />
@@ -33,7 +37,6 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          {/* Login venum */}
           <Route element={<ProtectedRoute />}>
             <Route path="/profile" element={<Profile />} />
             <Route path="/checkout" element={<Checkout />} />
@@ -42,7 +45,6 @@ export default function App() {
             <Route path="/orders/:id" element={<OrderDetails />} />
           </Route>
 
-          {/* Admin mattum */}
           <Route element={<ProtectedRoute roles={["admin"]} />}>
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<Dashboard />} />
@@ -58,6 +60,7 @@ export default function App() {
           <Route path="*" element={<div className="container"><h2>Page not found</h2></div>} />
         </Routes>
       </main>
+      {!isAdminArea && <Footer />}
     </>
   );
 }

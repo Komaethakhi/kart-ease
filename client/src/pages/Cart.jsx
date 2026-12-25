@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import useCart from "../hooks/useCart";
 import { formatPrice } from "../utils/format";
+import { placeholderImage } from "../utils/placeholder";
 import { FREE_SHIPPING_THRESHOLD } from "../utils/pricing";
 
 export default function Cart() {
@@ -30,7 +31,15 @@ export default function Cart() {
           {cartItems.map((item) => (
             <article key={item._id} className="cart-item">
               <Link to={`/products/${item._id}`}>
-                <img src={item.image} alt={item.name} className="cart-img" />
+                <img
+  src={item.image || placeholderImage(item.name)}
+  alt={item.name}
+  className="cart-img"
+  onError={(e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = placeholderImage(item.name);
+  }}
+/>
               </Link>
 
               <div className="cart-info">

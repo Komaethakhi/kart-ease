@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getProductById } from "../services/productService";
 import { formatPrice } from "../utils/format";
+import { placeholderImage } from "../utils/placeholder";
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -71,7 +72,15 @@ export default function ProductDetails() {
       </p>
 
       <div className="details">
-        <img src={image} alt={name} className="details-img" />
+        <img
+          src={image || placeholderImage(name)}
+          alt={name}
+          className="details-img"
+          onError={(e) => {
+          e.currentTarget.onerror = null;
+          e.currentTarget.src = placeholderImage(name);
+          }}
+        />
 
         <div className="details-info">
           <h1 className="details-title">{name}</h1>

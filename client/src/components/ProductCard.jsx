@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { formatPrice } from "../utils/format";
+import { placeholderImage } from "../utils/placeholder";
 
 export default function ProductCard({ product, onAddToCart }) {
   const { _id, name, brand, category, price, discountPrice, rating, stock, image } = product;
@@ -9,7 +10,16 @@ export default function ProductCard({ product, onAddToCart }) {
   return (
     <article className="card">
       <Link to={`/products/${_id}`}>
-        <img src={image} alt={name} className="card-img" loading="lazy" />
+        <img
+          src={image || placeholderImage(name)}
+          alt={name}
+          className="card-img"
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = placeholderImage(name);
+          }}
+        />
       </Link>
       <div className="card-body">
         <p className="muted">{brand} · {category?.name}</p>
